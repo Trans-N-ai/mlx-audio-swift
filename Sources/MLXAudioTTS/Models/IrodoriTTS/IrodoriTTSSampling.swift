@@ -102,6 +102,8 @@ private func irodoriTSchedule(numSteps: Int, initScale: Float, mode: String, swa
 /// `encoded` reuses conditions already encoded for duration prediction instead of
 /// running the text/caption encoders a second time; `initialNoise` replaces the
 /// seeded noise (parity testing).
+// Swift 6.4 crashes while optimising this function in release builds; remove once the compiler is fixed.
+@_optimize(none)
 func irodoriSampleEulerCFG(
     model: IrodoriDiT,
     textInputIDs: MLXArray,
@@ -454,6 +456,8 @@ func irodoriSampleEulerCFG(
 /// `irodoriSampleEulerCFG` this runs a single conditional branch per step and
 /// conditions on the interval length `delta_t = t - t_next`.
 /// Returns latent of shape (batch, sequenceLength, latentDim).
+// Swift 6.4 crashes while optimising this function in release builds; remove once the compiler is fixed.
+@_optimize(none)
 func irodoriSampleEulerMeanFlow(
     model: IrodoriDiT,
     encoded enc: IrodoriEncodedConditions,
